@@ -16,24 +16,18 @@ type mockGenerator struct {
 // This function is most useful for tests where you want to have predicable
 // results for a transitive resource that depends on go-password.
 func NewMockGenerator(result string, err error) *mockGenerator {
-	return &mockGenerator{
-		result: result,
-		err:    err,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Generate returns the mocked result or error.
 func (g *mockGenerator) Generate(int, int, int, bool, bool) (string, error) {
-	if g.err != nil {
-		return "", g.err
-	}
-	return g.result, nil
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
 // MustGenerate returns the mocked result or panics if an error was given.
 func (g *mockGenerator) MustGenerate(int, int, int, bool, bool) string {
-	if g.err != nil {
-		panic(g.err)
-	}
-	return g.result
+	_ = "STUB: not implemented"
+	return ""
 }

@@ -11,12 +11,8 @@
 package password
 
 import (
-	"crypto/rand"
 	"errors"
-	"fmt"
 	"io"
-	"math/big"
-	"strings"
 )
 
 // Built-time checks that the generators implement the interface.
@@ -85,39 +81,8 @@ type GeneratorInput struct {
 // input is given, all the default values are used. This function is safe for
 // concurrent use.
 func NewGenerator(i *GeneratorInput) (*Generator, error) {
-	if i == nil {
-		i = new(GeneratorInput)
-	}
-
-	g := &Generator{
-		lowerLetters: i.LowerLetters,
-		upperLetters: i.UpperLetters,
-		digits:       i.Digits,
-		symbols:      i.Symbols,
-		reader:       i.Reader,
-	}
-
-	if g.lowerLetters == "" {
-		g.lowerLetters = LowerLetters
-	}
-
-	if g.upperLetters == "" {
-		g.upperLetters = UpperLetters
-	}
-
-	if g.digits == "" {
-		g.digits = Digits
-	}
-
-	if g.symbols == "" {
-		g.symbols = Symbols
-	}
-
-	if g.reader == nil {
-		g.reader = rand.Reader
-	}
-
-	return g, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Generate generates a password with the given requirements. length is the
@@ -129,134 +94,42 @@ func NewGenerator(i *GeneratorInput) (*Generator, error) {
 // The algorithm is fast, but it's not designed to be performant; it favors
 // entropy over speed. This function is safe for concurrent use.
 func (g *Generator) Generate(length, numDigits, numSymbols int, noUpper, allowRepeat bool) (string, error) {
-	letters := g.lowerLetters
-	if !noUpper {
-		letters += g.upperLetters
-	}
-
-	chars := length - numDigits - numSymbols
-	if chars < 0 {
-		return "", ErrExceedsTotalLength
-	}
-
-	if !allowRepeat && chars > len(letters) {
-		return "", ErrLettersExceedsAvailable
-	}
-
-	if !allowRepeat && numDigits > len(g.digits) {
-		return "", ErrDigitsExceedsAvailable
-	}
-
-	if !allowRepeat && numSymbols > len(g.symbols) {
-		return "", ErrSymbolsExceedsAvailable
-	}
-
-	var result string
-
-	// Characters
-	for i := 0; i < chars; i++ {
-		ch, err := randomElement(g.reader, letters)
-		if err != nil {
-			return "", err
-		}
-
-		if !allowRepeat && strings.Contains(result, ch) {
-			i--
-			continue
-		}
-
-		result, err = randomInsert(g.reader, result, ch)
-		if err != nil {
-			return "", err
-		}
-	}
-
-	// Digits
-	for i := 0; i < numDigits; i++ {
-		d, err := randomElement(g.reader, g.digits)
-		if err != nil {
-			return "", err
-		}
-
-		if !allowRepeat && strings.Contains(result, d) {
-			i--
-			continue
-		}
-
-		result, err = randomInsert(g.reader, result, d)
-		if err != nil {
-			return "", err
-		}
-	}
-
-	// Symbols
-	for i := 0; i < numSymbols; i++ {
-		sym, err := randomElement(g.reader, g.symbols)
-		if err != nil {
-			return "", err
-		}
-
-		if !allowRepeat && strings.Contains(result, sym) {
-			i--
-			continue
-		}
-
-		result, err = randomInsert(g.reader, result, sym)
-		if err != nil {
-			return "", err
-		}
-	}
-
-	return result, nil
+	_ = "STUB: not implemented"
+	return "", nil
 }
+
+// Characters
+
+// Digits
+
+// Symbols
 
 // MustGenerate is the same as Generate, but panics on error.
 func (g *Generator) MustGenerate(length, numDigits, numSymbols int, noUpper, allowRepeat bool) string {
-	res, err := g.Generate(length, numDigits, numSymbols, noUpper, allowRepeat)
-	if err != nil {
-		panic(err)
-	}
-	return res
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // Generate is the package shortcut for Generator.Generate.
 func Generate(length, numDigits, numSymbols int, noUpper, allowRepeat bool) (string, error) {
-	gen, err := NewGenerator(nil)
-	if err != nil {
-		return "", err
-	}
-
-	return gen.Generate(length, numDigits, numSymbols, noUpper, allowRepeat)
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
 // MustGenerate is the package shortcut for Generator.MustGenerate.
 func MustGenerate(length, numDigits, numSymbols int, noUpper, allowRepeat bool) string {
-	res, err := Generate(length, numDigits, numSymbols, noUpper, allowRepeat)
-	if err != nil {
-		panic(err)
-	}
-	return res
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // randomInsert randomly inserts the given value into the given string.
 func randomInsert(reader io.Reader, s, val string) (string, error) {
-	if s == "" {
-		return val, nil
-	}
-
-	n, err := rand.Int(reader, big.NewInt(int64(len(s)+1)))
-	if err != nil {
-		return "", fmt.Errorf("failed to generate random integer: %w", err)
-	}
-	i := n.Int64()
-	return s[0:i] + val + s[i:], nil
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
 // randomElement extracts a random element from the given string.
 func randomElement(reader io.Reader, s string) (string, error) {
-	n, err := rand.Int(reader, big.NewInt(int64(len(s))))
-	if err != nil {
-		return "", fmt.Errorf("failed to generate random integer: %w", err)
-	}
-	return string(s[n.Int64()]), nil
+	_ = "STUB: not implemented"
+	return "", nil
 }
